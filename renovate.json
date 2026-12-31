@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":timezone(Asia/Tokyo)"
+  ],
+  "schedule": ["before 9am on monday"],
+  "postUpdateOptions": ["gomodTidy"],
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "minor/patch/digest/pin は CI が通れば自動マージ",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "automerge": true
+    },
+    {
+      "description": "GitHub Actions はメジャー更新も自動マージ",
+      "matchManagers": ["github-actions"],
+      "automerge": true
+    }
+  ]
+}
